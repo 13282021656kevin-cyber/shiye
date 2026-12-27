@@ -1,0 +1,4 @@
+interface:
+  display_name: "研究综合"
+  short_description: "把多个独立研究结果与原件对照，去除重复论据，保留分歧，形成带出处的专题结论。"
+  default_prompt: "$research-merge 合并当前研究结果，逐项区分共识、冲突、待查和证据不足。"

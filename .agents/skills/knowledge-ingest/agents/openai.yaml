@@ -1,0 +1,4 @@
+interface:
+  display_name: "资料入库"
+  short_description: "将选中的收件箱笔记或剪藏分为来源、个人记录，去重并保存可追溯的原件。"
+  default_prompt: "$knowledge-ingest 把我本次选中的收件箱资料按来源类型归入同一专题，报告重复和缺失信息。"

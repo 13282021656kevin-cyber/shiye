@@ -1,0 +1,4 @@
+interface:
+  display_name: "知识发现"
+  short_description: "跨来源寻找遗漏的变量、可验证的新推断和下一次值得采集的数据，并记录适用边界。"
+  default_prompt: "$knowledge-discover 结合现有材料找出隐藏假设，给出能验证它的最小实验。"

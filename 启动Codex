@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+./shiye init
+exec codex --cd "$PWD" --add-dir "$(./shiye paths vault)" --add-dir "$(./shiye paths data)" --sandbox workspace-write --ask-for-approval on-request "$@"

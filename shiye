@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+umask 077
+export PYTHONDONTWRITEBYTECODE=1
+case "${1:-start}" in
+  start)
+    /usr/bin/python3 src/bootstrap.py
+    exec /usr/bin/python3 -u src/server/server.py ;;
+  init) exec /usr/bin/python3 src/bootstrap.py ;;
+  paths) shift; exec /usr/bin/python3 src/layout.py "$@" ;;
+  migrate) shift; exec /usr/bin/python3 scripts/migrate.py "$@" ;;
+  test) exec /usr/bin/python3 tests/verify.py ;;
+  doctor) exec ./research doctor ;;
+  version|--version) cat VERSION ;;
+  help|--help|-h) echo './shiye [start|init|paths|migrate|test|doctor|version]' ;;
+  *) echo '未知命令，请运行 ./shiye --help' >&2; exit 2 ;;
+esac

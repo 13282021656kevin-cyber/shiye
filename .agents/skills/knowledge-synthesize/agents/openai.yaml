@@ -1,0 +1,4 @@
+interface:
+  display_name: "专题综合"
+  short_description: "跨笔记整合可复用的专题知识，辨认条件、冲突和可供文章展开的新问题。"
+  default_prompt: "$knowledge-synthesize 把选定专题整理成围绕问题的知识页，保留不同解释、出处和未知项。"

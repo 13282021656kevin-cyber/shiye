@@ -1,0 +1,16 @@
+[Unit]
+Description=KnowledgeStation local workspace
+After=graphical-session-pre.target
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+ExecStart="@ROOT@/shiye" start
+Environment="SHIYE_VAULT=@VAULT@" "SHIYE_DATA=@DATA@"
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=%h/.local/bin:%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+Environment=OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=2
+UMask=0077
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+file=$(./shiye paths dashboard)
+if [ ! -f "$file" ]; then ./research render; fi
+if xdg-open "$file" 2>/dev/null; then exit 0; fi
+if command -v google-chrome >/dev/null; then
+  exec google-chrome "$(/usr/bin/python3 -c 'import sys;from pathlib import Path;print(Path(sys.argv[1]).as_uri())' "$file")"
+fi
+echo "请在浏览器中打开 $file" >&2
+exit 1

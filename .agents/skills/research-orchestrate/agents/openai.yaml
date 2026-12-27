@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orca 调度"
+  short_description: "在本机 Orca 中安排并行研究、综合与独立复核，跟踪进度，支持中断续跑和失败重试。"
+  default_prompt: "$research-orchestrate 请对指定专题在 Orca 跑完整研究，核对证据后写入待审稿。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "研究拆解"
+  short_description: "为已入库专题制定多任务研究计划，确定读者决策、证据范围及可独立并行的研究问题。"
+  default_prompt: "$research-plan 为当前专题拆分三个独立研究方向，先只生成计划。"

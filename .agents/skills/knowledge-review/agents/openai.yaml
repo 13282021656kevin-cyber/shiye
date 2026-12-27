@@ -1,0 +1,4 @@
+interface:
+  display_name: "证据核查"
+  short_description: "核对专题或文章的引用、时间、统计口径与反例，给出待修正的具体表述。"
+  default_prompt: "$knowledge-review 核查本专题最近一稿或专题页，找出最可能误导读者的判断和补证办法。"

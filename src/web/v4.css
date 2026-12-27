@@ -1,0 +1,254 @@
+.vmark {
+  font-size: 10px;
+  color: #b54925;
+  background: #fdf0e9;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  padding: 2px 4px;
+}
+.strip4,
+.editor4,
+.entry4 .line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.strip4 {
+  margin: 20px 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.strip4 select,
+.entry4 select,
+.length4 select {
+  width: auto;
+  max-width: 100%;
+}
+button.chosen4 {
+  color: #fff !important;
+  background: #29483f !important;
+  border-color: #29483f;
+}
+.call4 {
+  background: #f7f4e9;
+  color: #695d37;
+  font-size: 13px;
+  line-height: 1.85;
+  padding: 12px 15px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.ideas4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  column-gap: 40px;
+  margin: 25px 0;
+}
+.idea4 {
+  padding: 20px 2px 26px;
+  border-top: 1px solid #cdd2c9;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.idea4 h2 {
+  font:
+    600 21px/1.55 'Noto Serif CJK SC',
+    serif;
+  color: #1d3029;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.idea4 p {
+  font-size: 13px;
+  color: #737871;
+  margin: 0 0 22px;
+  flex: 1;
+}
+.idea4 small {
+  color: #b44721;
+  font-weight: 600;
+  letter-spacing: 0.065em;
+}
+.idea4 .line,
+.length4,
+.editor4 {
+  flex-wrap: wrap;
+}
+.entry4 {
+  border-bottom: 1px solid #e2e4de;
+  padding: 15px 0;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+.entry4 small {
+  font-size: 12px;
+  color: #71776e;
+  overflow-wrap: anywhere;
+}
+.entry4 p {
+  margin: 9px 0 13px;
+  font-size: 14px;
+  color: #434b46;
+}
+.entry4 b {
+  min-width: 0;
+  flex: 1;
+}
+.entry4 summary,
+.call4 summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+dialog .entry4 input[type='checkbox'],
+dialog .accept4 input {
+  width: 17px;
+  flex: none;
+  accent-color: #2c5c4b;
+}
+dialog label.accept4 {
+  flex-direction: row;
+  align-items: center;
+}
+#stage .editor4 {
+  margin-top: 10px;
+}
+#stage .editor4 button,
+#stage .trayLink {
+  font-size: 12px;
+  background: #f3f5ef;
+  color: #255244;
+  padding: 6px 9px;
+  box-shadow: none;
+  border: none;
+}
+#stage .trayLink {
+  float: right;
+  margin-top: -4px;
+}
+#stage .tray {
+  gap: 16px;
+  overflow: auto;
+}
+#stage .itemC small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#stage .itemC .moveC {
+  display: inline-flex;
+  width: 20px;
+}
+#stage .trayCap {
+  min-height: 25px;
+}
+#stage #margin .source.marked {
+  scroll-margin-top: 42px;
+  border: 1px solid #d4ddd2;
+  background: #f3f6ef;
+}
+#stage #margin .proof4 {
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  padding-top: 10px;
+}
+#margin .proof4 :is(h1, h2, h3, h4, h5) {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #214638;
+}
+#margin .proof4 table {
+  display: block;
+  overflow: auto;
+  white-space: nowrap;
+  font-size: 13px;
+}
+#margin .proof4 :is(th, td) {
+  padding: 6px;
+  border: 1px solid #d4ddd2;
+}
+.diff4 {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.7;
+  max-height: 52vh;
+  overflow: auto;
+}
+.diff4 div {
+  padding: 6px 9px;
+}
+.plus4 {
+  background: #edf6eb;
+  color: #184b33;
+}
+.minus4 {
+  background: #fbeee7;
+  color: #913b1c;
+}
+.anchor4 {
+  background: #faebc8;
+  scroll-margin-top: 14px;
+}
+#deck > header {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 60px;
+}
+#stage .filtersC {
+  overflow: auto;
+}
+#stage .filtersC > * {
+  flex: none;
+}
+@media (max-width: 1000px) {
+  .vmark {
+    display: none;
+  }
+  #navBar .navtabs button {
+    padding-inline: 8px;
+  }
+  #stage #reading header {
+    overflow: auto;
+  }
+  #stage #reading header button {
+    flex: none;
+  }
+  #stage #deck > header {
+    gap: 6px;
+    padding: 9px 15px;
+  }
+  #stage #deck > header button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 730px) {
+  #stage .graphcap small {
+    font-size: 10px;
+  }
+  #stage .editor4 {
+    gap: 4px;
+  }
+  #stage .editor4 button {
+    font-size: 11px;
+  }
+  #stage #reading header .history4 {
+    display: flex;
+  }
+  #stage .tray {
+    gap: 12px;
+  }
+  .headline {
+    flex-wrap: wrap;
+  }
+  .strip4 button {
+    font-size: 12px;
+  }
+  .idea4 h2 {
+    font-size: 18px;
+  }
+}

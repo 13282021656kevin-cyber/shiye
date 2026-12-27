@@ -1,0 +1,4 @@
+interface:
+  display_name: "专题成文"
+  short_description: "基于已有笔记形成逐节证据大纲，再为指定读者写有主线和来源的中文初稿。"
+  default_prompt: "$article-write 从选定专题写一篇给同行的文章，先构建逐节大纲，再写有依据的初稿。"

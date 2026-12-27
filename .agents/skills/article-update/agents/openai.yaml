@@ -1,0 +1,4 @@
+interface:
+  display_name: "增量修订"
+  short_description: "按新增材料或作者意见定位受影响的旧判断，生成新稿和逐项修订依据，保留旧版。"
+  default_prompt: "$article-update 结合新入库的证据核查上一稿，生成修订版和变更说明，保留未受影响的内容。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "交叉审查"
+  short_description: "从相互独立的研究结论回查证据，复算数字，找出最可能改变决策的反例并建议更正。"
+  default_prompt: "$cross-review 请用独立审查任务复算关键数字，明确哪些判断需要纠正。"
