@@ -15,7 +15,9 @@ os.chdir(ROOT)
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args])
+    # Git encodes ZIP member dates in local time. Pin the archive clock so
+    # builders in different time zones emit the same bytes for this commit.
+    return subprocess.check_output(["git", *args], env={**os.environ, "TZ": "UTC0"})
 
 
 def check_files(paths):
