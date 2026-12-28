@@ -215,7 +215,7 @@ Object.assign(actions, {
       true,
     );
     actions.applyOutline = () => {
-      close();
+      closeModal();
       t.dataset.before = t.value;
       t.value = updated;
       t.oninput();

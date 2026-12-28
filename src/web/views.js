@@ -22,7 +22,7 @@ function closeAll() {
   docHistory = [];
   modal = null;
 }
-function close() {
+function closeModal() {
   if (dirty() && !confirm('放弃尚未保存的修改？')) return;
   modal?.close();
   modal = $('#popup').open ? $('#popup') : null;
@@ -298,7 +298,7 @@ function discover() {
 }
 const actions = {
   ...Object.fromEntries(Object.keys(nav).map((k) => [k, (v) => navigate(k, v)])),
-  close,
+  close: closeModal,
   side: () => document.body.classList.toggle(innerWidth <= 800 ? 'expand' : 'collapse'),
   refresh: async () => {
     await sync();
@@ -387,7 +387,7 @@ document.addEventListener('click', async (e) => {
       e.clientX < modal.getBoundingClientRect().left &&
       !modal.querySelector('form')
     )
-      close();
+      closeModal();
     return;
   }
   b.disabled = true;
@@ -418,7 +418,7 @@ document.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && modal) {
     e.preventDefault();
-    close();
+    closeModal();
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
