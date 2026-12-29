@@ -87,7 +87,9 @@ function edit(doc = {}, seed) {
     changing = doc.editable;
   form(
     changing ? '编辑笔记' : draft ? '另存为收件箱草稿' : '新建笔记',
-    `<label>标题<input name="title" required maxlength="75" value="${esc((doc.stem || '') + (draft ? ' · 草稿' : ''))}" ${changing ? 'readonly' : 'autofocus'}></label><label>正文 · Markdown<textarea required name="body" placeholder="记下一条想法、观察或问题…" ${changing ? 'autofocus' : ''}>${esc(seed || doc.body)}</textarea></label>`,
+    changing
+      ? `<input type="hidden" name="title" value="${esc(doc.stem)}"><div class="line editbar"><span class="sub path">${esc(doc.path)}</span><div class="grow"></div><div class="panetabs"><button type="button" class="primary" data-pane="edit" aria-pressed="true">编辑</button><button type="button" data-pane="preview" aria-pressed="false">预览</button></div></div><div class="panes" data-show="edit"><textarea required name="body" aria-label="正文 · Markdown" autofocus>${esc(seed || doc.body)}</textarea><article class="prose preview" aria-label="预览"></article></div>`
+      : `<label>标题<input name="title" required maxlength="75" value="${esc((doc.stem || '') + (draft ? ' · 草稿' : ''))}" autofocus></label><label>正文 · Markdown<textarea required name="body" placeholder="记下一条想法、观察或问题…">${esc(seed || doc.body)}</textarea></label>`,
     '保存笔记',
     async (x) => {
       let p = doc.path;
@@ -98,9 +100,38 @@ function edit(doc = {}, seed) {
       await readDoc(p);
       toast('已保存至收件箱');
     },
-    'editor',
+    changing ? 'editor full' : 'editor',
     !!modal,
   );
+  if (changing) splitEditor(doc);
+}
+function splitEditor(doc) {
+  const f = modal.querySelector('form'),
+    body = f.querySelector('textarea'),
+    preview = f.querySelector('.preview'),
+    panes = f.querySelector('.panes');
+  let timer;
+  const paint = () => (preview.innerHTML = sourceMarkdown(body.value, doc) || empty('空白笔记'));
+  paint();
+  body.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(paint, 150);
+  });
+  for (const b of f.querySelectorAll('[data-pane]'))
+    b.onclick = () => {
+      panes.dataset.show = b.dataset.pane;
+      for (const x of f.querySelectorAll('[data-pane]')) {
+        x.setAttribute('aria-pressed', String(x === b));
+        x.classList.toggle('primary', x === b);
+      }
+      if (b.dataset.pane === 'edit') body.focus();
+    };
+  f.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      f.requestSubmit();
+    }
+  });
 }
 function search() {
   show(
