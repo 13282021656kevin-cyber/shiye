@@ -83,7 +83,7 @@ def fields(p, text):
     y = re.search(r"^title:\s*(.+)$", front, re.M)
     title = y[1].strip(" '\"") if y else h[1].strip() if h else p.stem
     summary = re.sub(
-        r"https?://[^\s)]+|^.*(?:搜索结果|精确匹配|调研日期).*?$|^# .+$",
+        r"https?://[^\s)]+|^.*(?:搜索结果|精确匹配|调研日期).*?$|^#{1,6} .+$",
         "",
         body,
         flags=re.M,
