@@ -42,6 +42,18 @@ class Test(unittest.TestCase):
             (vault.LOCAL / "revisions" / (p["rev"] + ".bak")).read_text(), "第一版"
         )
 
+    def test_card_summary_skips_headings(self):
+        note = root / "00-Inbox/提要.md"
+        note.write_text(
+            "# 提要\n\n## 这一篇想回答什么\n\n步长怎么定。\n\n## 大纲\n### 1. 直觉\n- 一步走太远会崩\n",
+            encoding="utf-8",
+        )
+        try:
+            card = next(f for f in vault.catalog()[0] if f["path"] == "00-Inbox/提要.md")
+            self.assertEqual(card["summary"], "步长怎么定。 - 一步走太远会崩")
+        finally:
+            note.unlink()
+
     def test_formats(self):
         self.assertEqual(send("随想.md", "我想试试")["kind"], "thought")
         self.assertEqual(send("数据.csv", "x,y\n1,2")["kind"], "source")

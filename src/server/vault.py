@@ -306,9 +306,6 @@ def catalog():
                     if k in ("原始资料", "个人思考")
                     else p.stem
                 )
-                summ = re.sub(r"[\s#>*|\[\]]+", " ", re.sub(r"^# .+\n", "", b)).strip()[
-                    :132
-                ]
                 refs = list(
                     dict.fromkeys(
                         x.split("#")[0].removesuffix(".md") for x in kb.LINK.findall(b)
@@ -323,7 +320,6 @@ def catalog():
                         modified=st // 1000000,
                         rev=digest(data),
                         size=len(text.strip()),
-                        summary=summ,
                         refs=refs,
                         category=guess(p.stem, text),
                         editable=editable(p),
