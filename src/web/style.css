@@ -896,6 +896,10 @@ form .sub {
     display: none;
   }
 }
+.math {
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
 .reader {
   width: min(790px, 92vw);
   margin: 0 0 0 auto;
