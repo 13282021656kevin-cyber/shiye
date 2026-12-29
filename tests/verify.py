@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import shutil
 import subprocess
 import os
 import io
@@ -41,6 +42,37 @@ class Test(unittest.TestCase):
         self.assertEqual(
             (vault.LOCAL / "revisions" / (p["rev"] + ".bak")).read_text(), "第一版"
         )
+
+    @unittest.skipUnless(shutil.which("node"), "需要 Node.js")
+    def test_math_renders_as_mathml(self):
+        web = HERE.parent / "src/web"
+        script = """
+const [web, ...samples] = process.argv.slice(1);
+const markdownit = require(web + '/lib/markdown.js');
+globalThis.katex = require(web + '/lib/katex.min.js');
+const md = markdownit({ html: false, breaks: true }).disable('image').use(require(web + '/math.js'));
+console.log(JSON.stringify(samples.map((s) => md.render(s))));
+"""
+        samples = [
+            "误差 $\\delta_t = r_t$。",
+            "$$\n\\sum_l (\\gamma\\lambda)^l\n$$",
+            "价格 $5 到 $10",
+            "写作 \\$x\\$",
+        ]
+        inline, block, money, escaped = json.loads(
+            subprocess.run(
+                ["node", "-e", script, str(web), *samples],
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout
+        )
+        self.assertIn("<math", inline)
+        self.assertNotIn("$", inline)
+        self.assertIn('<div class="math">', block)
+        self.assertIn('display="block"', block)
+        self.assertEqual(money, "<p>价格 $5 到 $10</p>\n")
+        self.assertEqual(escaped, "<p>写作 $x$</p>\n")
 
     def test_card_summary_skips_headings(self):
         note = root / "00-Inbox/提要.md"

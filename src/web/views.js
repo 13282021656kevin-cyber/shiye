@@ -1,4 +1,4 @@
-const md = markdownit({ html: false, breaks: true }).disable('image');
+const md = markdownit({ html: false, breaks: true }).disable('image').use(texMath);
 const findRef = (s) =>
   D.files.find((f) => !f.external && (f.stem === s || f.path === s || f.path === s + '.md'));
 md.renderer.rules.text = (tokens, i, options, env) =>
